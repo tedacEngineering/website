@@ -6,8 +6,8 @@
   html { scroll-behavior: smooth; }
   body { @apply font-sans text-navy bg-white antialiased; }
   h1, h2, h3, h4, .font-display { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; letter-spacing: -0.015em; font-variant-numeric: lining-nums; }
-  ::selection { background: #E8A90E; color: #0B1F3F; }
-  :focus-visible { outline: 2px solid #E8A90E; outline-offset: 3px; }
+  ::selection { background: #F5C518; color: #003B8E; }
+  :focus-visible { outline: 2px solid #F5C518; outline-offset: 3px; }
 }
 
 @layer components {
@@ -20,16 +20,16 @@
 
 /* Drawing-sheet design language */
 .grid-paper { background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 48px 48px; }
-.grid-paper-dark { background-image: linear-gradient(rgba(11,31,63,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(11,31,63,.07) 1px, transparent 1px); background-size: 48px 48px; }
+.grid-paper-dark { background-image: linear-gradient(rgba(0,59,142,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,59,142,.07) 1px, transparent 1px); background-size: 48px 48px; }
 .cut { clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%); }
 .cut-bl { clip-path: polygon(0 0, 100% 0, 100% 100%, 44px 100%, 0 calc(100% - 44px)); }
 .brk { position: relative; }
-.brk::before, .brk::after { content: ''; position: absolute; width: 34px; height: 34px; border: 3px solid #E8A90E; z-index: 3; pointer-events: none; }
+.brk::before, .brk::after { content: ''; position: absolute; width: 34px; height: 34px; border: 3px solid #F5C518; z-index: 3; pointer-events: none; }
 .brk::before { top: -12px; left: -12px; border-right: 0; border-bottom: 0; }
 .brk::after { bottom: -12px; right: -12px; border-left: 0; border-top: 0; }
 .dim { display: flex; align-items: center; gap: 10px; }
 .dim::before, .dim::after { content: ''; height: 1px; background: currentColor; opacity: .45; width: 44px; }
-.pipe { height: 6px; background: repeating-linear-gradient(90deg, #2F7FD1 0 22px, transparent 22px 28px); animation: flow 1.2s linear infinite; }
+.pipe { height: 6px; background: repeating-linear-gradient(90deg, #F5C518 0 22px, transparent 22px 28px); animation: flow 1.2s linear infinite; }
 @keyframes flow { to { background-position: 28px 0; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 45s linear infinite; }

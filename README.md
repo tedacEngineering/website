@@ -12,17 +12,17 @@ npm run preview           # test the production build
 ```
 Requires Node 18+.
 
-## 2. Replace demo content and images
+## 2. Content and images
 | What | Where |
 |---|---|
-| Company details, services, policies, partners, projects, news, team, jobs, stats | `src/data/site.js` (sample sections are marked at the top of the file) |
-| Photos | Drop real files in `public/images/`, then add the file name to the `REAL` map in `src/data/images.js`. Example: `'hero-1': '/images/hero-1.jpg'` |
-| Partner logos | Put the logo in `public/images/` and set `logo: '/images/jompa.png'` on that partner in `site.js` |
-| Social links and email | `SITE` object in `site.js` (the email is a placeholder: confirm with the client) |
+| Company details, services, policies, partners, clients, projects, fallback news | `src/data/site.js` |
+| Photos, logos, favicons and the social preview image | Generated from the client's original files by `node scripts/import-assets.mjs ../tedac_files` into `public/` |
+| Which photo goes where | The `PAGE` and `PROJECTS` tables at the top of `scripts/import-assets.mjs` (change a file key, run the script again) |
+| Email, phone, social links | `SITE` object in `src/data/site.js` (phone and social icons only appear once filled in) |
 
-Image names in use: `hero-1..3`, `about-1..3`, `service-1..9`, `project-1..6`, `news-1..3`, `industry-1..4`, `team-1..4`, `careers-1`, `contact-1`, `cta-1`, `hse-1`, `process-1`. Recommended size: 1600x1000 or larger (team photos 4:5).
-Create `public/og-image.jpg` (1200x630) for link previews on WhatsApp, LinkedIn and Facebook.
-To regenerate the demo images: `python3 scripts/generate_placeholders.py`.
+Phone: the final brochure shows no phone number, so none is displayed. Add one to `SITE.phone` and `SITE.tel` to show it in the header, footer and contact page.
+
+Brand: colours follow the TEDAC Official Brand Colour Specification (Corporate Navy `#003B8E`, Engineering Blue `#0A3D91`, Golden Yellow `#F5C518`, Bright Yellow `#FFC72C`, Slate Grey `#6B7280`, Off White `#F5F7FA`). Blue leads, yellow is used for calls to action and key markers. Darker navy shades (`navy-900`, `navy-950`) are deeper tints of the same blue for dark sections, and `gold-deep` is a darker amber used only for small text on white so it stays readable.
 
 ## 3. Admin: let the client edit news and jobs (Sanity CMS)
 The site reads news and job openings from Sanity (free plan is enough). Edits appear on the live site within seconds, with no rebuild.
@@ -39,7 +39,7 @@ npm run deploy           # publishes a hosted admin, e.g. https://tedac.sanity.s
 ```
 5. In Manage, Members: invite the client by email. They log in at the studio URL and use **News article** and **Job opening**. "Show on website" hides a job without deleting it.
 
-Until a project ID is set (or if Sanity is unreachable) the site shows the demo news and jobs from `src/data/site.js`. Once connected, only Sanity content is shown.
+Until a project ID is set (or if Sanity is unreachable) the site shows three project-update articles written from the company's project descriptions and no job vacancies. Once connected, only Sanity content is shown.
 
 ## 4. Forms (contact, quote requests, job applications)
 1. Create a free form at https://formspree.io (or Getform / Basin) and set the notification email to the client's inbox.
@@ -74,4 +74,4 @@ src/
   lib/         sanity.js
 studio/        Sanity admin (schemas for news and jobs)
 ```
-Design language: engineering-drawing sheet (zone-marked frame, dimension-line labels, corner brackets, clipped corners echoing the logo, flowing pipe divider). Palette: navy `#0B1F3F`, gold `#E8A90E`, steel blue `#2F7FD1`, sheet grey `#EEF1F5`. Type: Playfair Display (headings), Manrope (body and numbers), IBM Plex Mono (drawing annotations).
+Design language: engineering-drawing sheet (zone-marked frame, dimension-line labels, corner brackets, clipped corners echoing the logo, flowing pipe divider). Palette: see section 2. Type: Playfair Display (headings), Manrope (body and numbers), IBM Plex Mono (drawing annotations).

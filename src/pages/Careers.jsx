@@ -37,7 +37,7 @@ export default function Careers() {
 
       <section className="bg-sheet py-24">
         <div className="wrap">
-          <Head label="Open positions" title="Current opportunities" text="Apply to a role below, or send a general application using the form." />
+          <Head label="Open positions" title="Current opportunities" text="Apply to an open role below, or send a general application using the form." />
           {loading ? <p className="text-slate-500">Loading positions...</p> : jobs.length === 0 ? (
             <p className="border border-slate-200 bg-white p-8 text-lg text-slate-600">There are no open positions right now. Send a general application below and we will keep your details on file.</p>
           ) : (
