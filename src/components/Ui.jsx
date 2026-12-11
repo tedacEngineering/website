@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, ShieldCheck, Layers, Handshake, Factory } from 'lucide-react';
-import { PROCESS, WHY, SERVICES, STATS } from '../data/site';
+import { ChevronRight, ShieldCheck, Layers, Handshake, HardHat, Building2 } from 'lucide-react';
+import { PROCESS, WHY, SERVICES, STATS, CLIENTS } from '../data/site';
 import { p } from '../data/images';
 
 /* Drawing-sheet border with zone markers: the site's signature device */
@@ -82,20 +82,18 @@ export function ServiceCard({ s }) {
   );
 }
 
-export function ProjectCard({ pr, onOpen, to }) {
-  const inner = (
-    <>
-      <img src={pr.image} alt={pr.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-        <p className="font-mono text-xs text-gold">{pr.cat}</p>
-        <h3 className="mt-1 text-xl font-bold">{pr.title}</h3>
-        <p className="text-sm text-white/70">{pr.place}</p>
+export function ProjectCard({ pr, className = '' }) {
+  return (
+    <Link to={`/projects/${pr.slug}`} className={`group relative block aspect-[4/3] w-full overflow-hidden bg-navy text-left ${className}`}>
+      <img src={pr.cover} alt={pr.short} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 border-b-4 border-gold p-6 text-white">
+        <p className="font-mono text-xs text-gold">{pr.type} · {pr.year}</p>
+        <h3 className="mt-1 text-xl font-bold leading-snug md:text-2xl">{pr.short}</h3>
+        <p className="mt-1 text-sm text-white/75">{pr.place}</p>
       </div>
-    </>
+    </Link>
   );
-  const cls = 'group relative block aspect-[4/3] w-full overflow-hidden bg-navy text-left';
-  return to ? <Link to={to} className={cls}>{inner}</Link> : <button onClick={() => onOpen(pr)} className={cls}>{inner}</button>;
 }
 
 export function NewsCard({ n }) {
@@ -113,11 +111,23 @@ export function PartnerCard({ pt }) {
   const initials = pt.name.split(' ').filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
   return (
     <div className="flex h-full flex-col border border-slate-200 bg-white p-7">
-      <div className="mb-5 grid h-16 w-full place-items-center bg-sheet">
-        {pt.logo ? <img src={pt.logo} alt={pt.name} className="max-h-12 object-contain" /> : <span className="font-display text-2xl font-extrabold text-navy/60">{initials}</span>}
+      <div className="mb-5 grid h-24 w-full place-items-center bg-sheet p-4">
+        {pt.logo ? <img src={pt.logo} alt={pt.name} loading="lazy" className="max-h-16 w-auto max-w-full object-contain" /> : <span className="font-display text-3xl font-extrabold text-navy/50">{initials}</span>}
       </div>
       <h3 className="text-lg font-bold">{pt.name}</h3>
       <p className="mt-3 text-sm leading-relaxed text-slate-600">{pt.text}</p>
+    </div>
+  );
+}
+
+export function LogoWall({ items = CLIENTS }) {
+  return (
+    <div className="grid grid-cols-2 gap-px border border-slate-200 bg-slate-200 sm:grid-cols-3 lg:grid-cols-4">
+      {items.map((c) => (
+        <div key={c.name} className="grid h-32 place-items-center bg-white p-6">
+          <img src={c.logo} alt={c.name} loading="lazy" className="max-h-16 w-auto max-w-full object-contain grayscale transition duration-300 hover:grayscale-0" />
+        </div>
+      ))}
     </div>
   );
 }
@@ -164,12 +174,12 @@ export function HseBand() {
       <div className="wrap relative grid items-center gap-12 lg:grid-cols-2">
         <div>
           <ShieldCheck className="text-gold" size={44} />
-          <h2 className="mt-5 text-3xl font-bold md:text-5xl">Nobody gets hurt. Nothing gets harmed.</h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">Health, Safety and Environment is built into every stage of project execution, with zero tolerance for working under the influence and a firm commitment to prevent pollution.</p>
+          <h2 className="mt-5 text-3xl font-bold md:text-5xl">Safety is central to every project we undertake.</h2>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">Health, Safety and Environmental considerations are integrated into every stage of project execution, with a strict zero-tolerance policy on working under the influence and responsible practices that protect people, assets and the environment.</p>
           <Link to="/policies" className="btn-gold mt-8">Read our HSE policy</Link>
         </div>
         <ul className="grid gap-px bg-white/15 sm:grid-cols-2">
-          {['Hazards controlled before harm', 'Trained, competent personnel', 'Inductions and toolbox meetings', 'Incidents investigated, lessons applied'].map((x) => (
+          {['Hazards identified and controlled before harm', 'Trained, competent personnel', 'Inductions, toolbox meetings and site briefings', 'Incidents investigated, corrective action applied'].map((x) => (
             <li key={x} className="bg-navy-900/85 p-6 font-semibold">{x}</li>
           ))}
         </ul>
@@ -191,7 +201,7 @@ export function Cta({ title = 'Planning a project that needs engineering you can
   );
 }
 
-const STAT_ICONS = { layers: Layers, handshake: Handshake, factory: Factory, shield: ShieldCheck };
+const STAT_ICONS = { layers: Layers, hardhat: HardHat, handshake: Handshake, building: Building2 };
 
 export function StatsBand() {
   return (

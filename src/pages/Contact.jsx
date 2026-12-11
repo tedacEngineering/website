@@ -1,4 +1,4 @@
-import { Phone, MapPin, Mail, Clock } from 'lucide-react';
+import { Phone, MapPin, Mail } from 'lucide-react';
 import Seo from '../components/Seo';
 import { PageHero } from '../components/Ui';
 import { ContactForm } from '../components/Forms';
@@ -9,9 +9,9 @@ export default function Contact() {
   const map = `https://www.google.com/maps?q=${encodeURIComponent('8 Panama Estate, Trans Amadi, Port Harcourt, Rivers State, Nigeria')}&output=embed`;
   const items = [
     [MapPin, 'Visit us', SITE.address.join(', ')],
-    [Phone, 'Call us', SITE.phone, `tel:${SITE.tel}`],
-    [Mail, 'Email us', SITE.email, `mailto:${SITE.email}`],
-    [Clock, 'Response time', 'We reply to every enquiry as soon as we can.'],
+    ...(SITE.phone ? [[Phone, 'Call us', SITE.phone, `tel:${SITE.tel}`]] : []),
+    [Mail, 'General enquiries', SITE.email, `mailto:${SITE.email}`],
+    [Mail, 'Sales and quotations', SITE.salesEmail, `mailto:${SITE.salesEmail}`],
   ];
   return (
     <>

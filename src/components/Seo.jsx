@@ -3,11 +3,13 @@ import { SITE } from '../data/site';
 
 export default function Seo({ title, description, path = '/', image = '/og-image.jpg' }) {
   const t = title ? `${title} | ${SITE.short} Engineering` : `${SITE.name} | ${SITE.tagline}`;
-  const d = description || 'Multidisciplinary engineering and technical solutions for the energy and industrial sectors, from Port Harcourt, Nigeria.';
+  const d = description || 'Engineering, construction and technical support services for the oil and gas, energy, industrial and construction sectors, from Port Harcourt, Nigeria.';
   const url = SITE.url + path;
   const ld = {
     '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url,
-    logo: `${SITE.url}/favicon.svg`, telephone: SITE.phone, email: SITE.email,
+    logo: `${SITE.url}/images/brand/logo.png`, email: SITE.email,
+    ...(SITE.phone ? { telephone: SITE.phone } : {}),
+    ...(Object.values(SITE.social).some(Boolean) ? { sameAs: Object.values(SITE.social).filter(Boolean) } : {}),
     address: { '@type': 'PostalAddress', streetAddress: '8 Panama Estate, Trans Amadi', addressLocality: 'Port Harcourt', addressRegion: 'Rivers State', postalCode: '500101', addressCountry: 'NG' },
   };
   return (

@@ -7,6 +7,7 @@ const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const Projects = lazy(() => import('./pages/Projects'));
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const News = lazy(() => import('./pages/News'));
 const NewsPost = lazy(() => import('./pages/NewsPost'));
 const Careers = lazy(() => import('./pages/Careers'));
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="services" element={<Services />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
           <Route path="projects" element={<Projects />} />
+          <Route path="projects/:slug" element={<ProjectDetail />} />
           <Route path="news" element={<News />} />
           <Route path="news/:slug" element={<NewsPost />} />
           <Route path="careers" element={<Careers />} />
